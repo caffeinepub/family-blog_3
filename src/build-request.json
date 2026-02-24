@@ -1,0 +1,111 @@
+{
+  "kind": "build_request",
+  "title": "Build family blog with authentication and post sharing",
+  "projectName": "Family Blog",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Implement user authentication using Internet Identity so family members can securely sign in and out",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can sign in using Internet Identity",
+        "Users can sign out from the application",
+        "Authentication state persists across page refreshes",
+        "Unauthenticated users cannot create or view posts"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Create a blog post creation interface where authenticated family members can write text content and upload images",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Form includes text input for post content",
+        "Form includes image upload capability",
+        "Form validates that content is not empty before submission",
+        "Successful post creation shows confirmation to user"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Implement backend storage for blog posts including author identity, text content, image data, and timestamp",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Posts store author principal ID",
+        "Posts store text content",
+        "Posts store image data as Blob",
+        "Posts store creation timestamp",
+        "Posts are retrievable by ID",
+        "All posts can be listed in reverse chronological order"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Create a social feed view displaying all family blog posts in reverse chronological order with author names, timestamps, text content, and images",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Feed displays posts newest first",
+        "Each post shows author information",
+        "Each post shows formatted timestamp",
+        "Each post displays text content",
+        "Each post displays uploaded image if present",
+        "Feed updates when new posts are created"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Design a warm, family-friendly visual theme with inviting colors, readable typography, and a cozy layout that makes the blog feel personal and welcoming",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Color palette evokes warmth and family connection",
+        "Typography is highly readable for all ages",
+        "Layout feels personal and inviting",
+        "Design is consistent across all pages",
+        "Interface is intuitive for non-technical family members"
+      ]
+    }
+  ],
+  "constraints": [
+    "Use Internet Identity for authentication only",
+    "Store all data in the single main Motoko actor",
+    "Use React with TypeScript for frontend",
+    "Use Tailwind CSS for styling"
+  ],
+  "nonGoals": [
+    "Post editing or deletion functionality",
+    "Comment system on posts",
+    "Private messaging between family members",
+    "Post categories or tags",
+    "Search functionality",
+    "Email notifications"
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

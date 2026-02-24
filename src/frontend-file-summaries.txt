@@ -1,0 +1,13 @@
+{
+  "frontend/src/App.tsx": "Main application component that orchestrates authentication, profile setup, and renders the blog feed with post creation form for authenticated users.",
+  "frontend/src/components/Layout.tsx": "Layout wrapper component providing the header with logo and login button, main content area, and footer with attribution.",
+  "frontend/src/components/LoginButton.tsx": "Authentication button component that handles Internet Identity login/logout with loading states and proper query cache clearing.",
+  "frontend/src/components/ProfileSetup.tsx": "Modal dialog component that prompts new users to enter their name when first signing in, using the authorization system's profile functionality.",
+  "frontend/src/components/AuthGuard.tsx": "Authentication guard component that displays a welcoming sign-in prompt for unauthenticated users and renders protected content for authenticated users.",
+  "frontend/src/components/CreatePostForm.tsx": "Blog post creation form with text input, image upload with preview, upload progress tracking, and form validation.",
+  "frontend/src/components/PostsFeed.tsx": "Feed component that displays all blog posts in reverse chronological order with loading and empty states.",
+  "frontend/src/components/PostCard.tsx": "Individual post card component displaying author avatar, name, timestamp, text content, and optional image with warm styling.",
+  "frontend/src/hooks/useQueries.ts": "Custom React Query hooks for all backend operations including user profiles and blog post management with proper cache invalidation.",
+  "frontend/src/index.css": "Global styles with warm OKLCH color system featuring amber, orange, and rose tones for both light and dark modes.",
+  "frontend/tailwind.config.js": "Tailwind configuration extended with warm color palette and custom design tokens for the family-friendly theme."
+}

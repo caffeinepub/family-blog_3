@@ -1,0 +1,143 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Family Blog Frontend Implementation",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Implement Internet Identity authentication for family members",
+      "acceptanceCriteria": [
+        "Users can sign in using Internet Identity",
+        "Users can sign out from the application",
+        "Authentication state persists across page refreshes",
+        "Unauthenticated users cannot create or view posts"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/LoginButton.tsx",
+          "operation": "create",
+          "description": "Create login/logout button component using the authorization component's Internet Identity integration. Use the useInternetIdentity hook to manage authentication state, handle login/logout actions, and clear query cache on logout. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/ProfileSetup.tsx",
+          "operation": "create",
+          "description": "Create profile setup modal component that prompts new users to enter their name using the authorization component's user profile system. Call saveCallerUserProfile with the entered name. Display only when user is authenticated but has no profile. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useGetCallerUserProfile.ts",
+          "operation": "create",
+          "description": "Create custom hook for fetching the current user's profile using the authorization component's getCallerUserProfile backend capability. Implement proper loading state management to prevent profile setup modal flash. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/AuthGuard.tsx",
+          "operation": "create",
+          "description": "Create authentication guard component that wraps protected content and displays a login prompt for unauthenticated users. Use useInternetIdentity hook to check authentication status."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire AuthGuard component to protect the main application view. Add ProfileSetup modal that displays conditionally based on authentication and profile state. Include LoginButton in the app header/navigation area."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Create blog post creation interface with text and image upload",
+      "acceptanceCriteria": [
+        "Form includes text input for post content",
+        "Form includes image upload capability",
+        "Form validates that content is not empty before submission",
+        "Successful post creation shows confirmation to user"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/CreatePostForm.tsx",
+          "operation": "create",
+          "description": "Create blog post creation form component with textarea for text content and file input for image upload. Use the blob-storage component's ExternalBlob class to handle image uploads with progress tracking via withUploadProgress. Validate content is not empty before submission. Call createPost backend capability with generated unique ID, content text, and ExternalBlob or null. Show success toast/message on successful creation and clear form. Handle upload errors gracefully. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useCreatePost.ts",
+          "operation": "create",
+          "description": "Create custom hook wrapping the createPost backend capability with React Query mutation. Invalidate posts query cache on successful creation to trigger feed refresh."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add CreatePostForm component to the authenticated view, positioned above the feed. Ensure it's only visible to authenticated users with profiles."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Display social feed with posts in reverse chronological order",
+      "acceptanceCriteria": [
+        "Feed displays posts newest first",
+        "Each post shows author information",
+        "Each post shows formatted timestamp",
+        "Each post displays text content",
+        "Each post displays uploaded image if present",
+        "Feed updates when new posts are created"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/PostCard.tsx",
+          "operation": "create",
+          "description": "Create post card component displaying author name (fetched via getUserProfile), formatted timestamp, text content, and image if present. Use the blob-storage component's ExternalBlob.getDirectURL() method to render images via direct URL for streaming and caching. Format timestamp to human-readable relative time. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/PostsFeed.tsx",
+          "operation": "create",
+          "description": "Create posts feed component that displays a list of PostCard components. Fetch all posts from backend and sort by timestamp in descending order (newest first). Use React Query for data fetching with automatic refetch on window focus to keep feed current. Show loading state while fetching and empty state when no posts exist."
+        },
+        {
+          "path": "frontend/src/hooks/useGetAllPosts.ts",
+          "operation": "create",
+          "description": "Create custom hook for fetching all blog posts. The hook should handle the backend integration and provide loading/error states for the PostsFeed component."
+        },
+        {
+          "path": "frontend/src/hooks/useGetUserProfile.ts",
+          "operation": "create",
+          "description": "Create custom hook for fetching user profile by Principal ID using the authorization component's getUserProfile backend capability. Cache results by principal to avoid redundant fetches. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add PostsFeed component to the main authenticated view below the CreatePostForm. Ensure the feed is only visible to authenticated users."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Design warm, family-friendly visual theme",
+      "acceptanceCriteria": [
+        "Color palette evokes warmth and family connection",
+        "Typography is highly readable for all ages",
+        "Layout feels personal and inviting",
+        "Design is consistent across all pages",
+        "Interface is intuitive for non-technical family members"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Update global styles with warm color palette using CSS custom properties (oranges, warm browns, soft yellows, cream backgrounds). Set comfortable font sizing with relative units for accessibility. Add smooth transitions and subtle shadows for depth. Apply warm theme colors to body, headings, and base elements."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind theme with family-friendly color palette including warm primary colors (amber, orange), soft neutral backgrounds (cream, beige), and high-contrast text colors for readability. Configure larger default font sizes and comfortable line heights. Add custom border radius values for soft, friendly corners."
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "create",
+          "description": "Create main layout component with warm background, centered content container with comfortable max-width, consistent padding, and welcoming header with app title and LoginButton. Apply warm color scheme and inviting spacing throughout."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap main app content with Layout component to provide consistent warm, family-friendly design across all views."
+        }
+      ]
+    }
+  ]
+}

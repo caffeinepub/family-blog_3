@@ -1,0 +1,23 @@
+{
+  "backend/main.mo": "Main backend actor that manages blog posts and user profiles with authorization checks, integrating storage and access control mixins for authenticated operations.",
+  "feature_evidence.json": "Feature evidence report documenting four implemented features: Internet Identity authentication, blog post creation with images, social feed display, and family-friendly visual theme.",
+  "frontend-file-summaries.txt": "JSON-formatted summaries of all frontend source files describing their roles in authentication, profile management, post creation, and UI components.",
+  "frontend/index.css": "Global CSS with Tailwind layers defining OKLCH color variables for light and dark modes with warm amber, orange, and rose tones.",
+  "frontend/index.html": "HTML entry point with root div and module script reference for the React application titled 'Family Blog'.",
+  "frontend/src/App.tsx": "Root React component orchestrating authentication flow, profile setup modal, auth guard, post creation form, and posts feed with toast notifications.",
+  "frontend/src/components/AuthGuard.tsx": "Authentication guard component that displays a welcoming sign-in card for unauthenticated users and renders children for authenticated users.",
+  "frontend/src/components/CreatePostForm.tsx": "Form component for creating blog posts with text content, image upload with preview, progress tracking, validation, and toast feedback.",
+  "frontend/src/components/Layout.tsx": "Main layout wrapper providing sticky header with logo and login button, main content area, and footer with attribution link.",
+  "frontend/src/components/LoginButton.tsx": "Button component handling Internet Identity login/logout with loading states and query cache clearing on authentication changes.",
+  "frontend/src/components/PostCard.tsx": "Displays a single blog post with author avatar, name, timestamp, content, and optional image. Fetches author profile data and formats the timestamp as relative time.",
+  "frontend/src/components/PostsFeed.tsx": "Renders a feed of all blog posts using PostCard components. Shows loading spinner, error state, or empty state when no posts exist.",
+  "frontend/src/components/ProfileSetup.tsx": "Modal dialog that prompts new users to enter their name for profile setup. Saves the profile using the useSaveCallerUserProfile mutation hook.",
+  "frontend/src/hooks/useActor.ts": "Creates and manages the backend actor instance with authentication, initializing access control with admin token from URL params. Invalidates dependent queries when actor changes.",
+  "frontend/src/hooks/useInternetIdentity.ts": "Provides Internet Identity authentication context with login/logout functionality and identity state management. Handles identity persistence across page reloads using AuthClient.",
+  "frontend/src/hooks/useQueries.ts": "Defines React Query hooks for user profiles and blog posts, including fetching current/specific user profiles, saving profiles, and creating posts. Currently returns empty array for getAllPosts due to backend gap.",
+  "frontend/src/index.css": "Tailwind CSS configuration with custom CSS variables for light and dark theme colors using an amber/orange color scheme for the family blog aesthetic.",
+  "frontend/src/main.tsx": "Application entry point that sets up React Query and Internet Identity providers, then renders the App component into the root DOM element.",
+  "frontend/src/utils/urlParams.ts": "Utility functions for extracting URL parameters from query strings or hash-based routing, with sessionStorage persistence and cleanup capabilities for sensitive parameters.",
+  "frontend/tailwind.config.js": "Tailwind CSS configuration file defining custom theme extensions including OKLCH color system with CSS variables, container settings, typography, animations, and plugins for typography, container queries, and animations.",
+  "project_state.json": "Project state tracking file for a Family Blog application documenting completed features (Internet Identity authentication, post creation with images, social feed) and pending backend storage implementation."
+}
